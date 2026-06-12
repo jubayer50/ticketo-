@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import MyNavLink from "./MyNavLink";
 import Logo from "@/Components/Logo/Logo";
+import { authClient } from "@/lib/auth-client";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -29,7 +30,9 @@ const Navbar = () => {
     </>
   );
 
-  const user = false;
+  const { data: session } = authClient.useSession();
+
+  const user = session?.user;
 
   return (
     <nav className="w-full border-b border-purple-300 bg-purple-100 backdrop-blur-lg">
@@ -75,9 +78,9 @@ const Navbar = () => {
         <div className="flex items-center gap-3">
           {user ? (
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-purple-500">
+              <div className="w-8 h-8 rounded-full">
                 <Image
-                  src={""}
+                  src={user?.image}
                   alt="user"
                   width={40}
                   height={40}
@@ -98,7 +101,7 @@ const Navbar = () => {
             </div>
           ) : (
             <div className="flex items-center gap-3">
-              <Link href="/login" className="text-purple-600">
+              <Link href="/signin" className="text-purple-600">
                 log In
               </Link>
             </div>

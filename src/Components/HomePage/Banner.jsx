@@ -7,7 +7,7 @@ const Banner = () => {
     <section className="w-full bg-linear-to-b from-purple-100/40 to-pink-100/40 py-20 px-6">
       <div className="max-w-7xl mx-auto text-center">
         {/* Headline */}
-        <h1 className="text-4xl md:text-6xl font-bold leading-tight">
+        <h1 className="text-4xl max-w-4xl mx-auto md:text-6xl font-bold leading-tight">
           Book, Manage & Experience Events with{" "}
           <span className="bg-linear-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
             Ticketo
