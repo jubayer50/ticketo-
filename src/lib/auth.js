@@ -15,7 +15,7 @@ export const auth = betterAuth({
   },
   user: {
     additionalFields: {
-      role: {
+      user_role: {
         defaultValue: "attendee",
       },
       isBlocked: {

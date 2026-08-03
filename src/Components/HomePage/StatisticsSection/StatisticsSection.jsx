@@ -32,7 +32,7 @@ const StatisticsSection = () => {
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-bold">
             Trusted by Event Lovers &{" "}
-            <span className="bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-[#7132CA] to-[#301CA0] bg-clip-text text-transparent">
               Organizers
             </span>
           </h2>
@@ -48,13 +48,13 @@ const StatisticsSection = () => {
           {stats.map((item, index) => (
             <div
               key={index}
-              className="rounded-3xl p-8 bg-gradient-to-b from-purple-100/40 to-pink-100/40 border border-purple-100 hover:shadow-lg transition"
+              className="rounded-3xl p-8 bg-linear-to-b from-[#f7f1fd] to-[#f3f1ff] border border-[#7132CA50] hover:shadow-lg transition"
             >
-              <div className="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-purple-600">
+              <div className="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-[#7132CA]">
                 {item.icon}
               </div>
 
-              <h3 className="mt-6 text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+              <h3 className="mt-6 text-4xl font-bold bg-linear-to-r from-[#7132CA] to-[#301CA0] bg-clip-text text-transparent">
                 {item.number}
               </h3>
 

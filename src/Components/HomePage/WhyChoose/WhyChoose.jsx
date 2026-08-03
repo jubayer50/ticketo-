@@ -52,7 +52,7 @@ const WhyChoose = () => {
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-bold">
             Why Choose{" "}
-            <span className="bg-linear-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-[#7132CA] to-[#301CA0] bg-clip-text text-transparent">
               Ticketo
             </span>
             ?

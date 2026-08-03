@@ -4,12 +4,12 @@ import { Button } from "@heroui/react";
 
 const Banner = () => {
   return (
-    <section className="w-full bg-linear-to-b from-purple-100/40 to-pink-100/40 py-20 px-6">
+    <section className="w-full bg-linear-to-b from-[#f7f1fd] to-[#f3f1ff] py-20 px-6">
       <div className="max-w-7xl mx-auto text-center">
         {/* Headline */}
         <h1 className="text-4xl max-w-4xl mx-auto md:text-6xl font-bold leading-tight">
           Book, Manage & Experience Events with{" "}
-          <span className="bg-linear-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-[#7132CA] to-[#301CA0] bg-clip-text text-transparent">
             Ticketo
           </span>
         </h1>
@@ -25,7 +25,7 @@ const Banner = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
           <Button
             className={
-              "md:px-6 md:py-3 px-4 py-2 rounded-md text-white font-semibold bg-linear-to-r from-purple-600 to-pink-500 hover:scale-105 transition-all duration-300"
+              "md:px-6 md:py-3 px-4 py-2 rounded-md text-white font-semibold bg-linear-to-r from-[#7132CA] to-[#301CA0] hover:scale-105 transition-all duration-300"
             }
           >
             Explore Events
@@ -33,7 +33,7 @@ const Banner = () => {
 
           <Button
             className={
-              "bg-transparent border border-purple-600 text-purple-600 md:px-6 md:py-3 px-4 py-2 rounded-md hover:scale-105 transition-all duration-300"
+              "bg-transparent border border-[#301CA0] text-[#7132CA] md:px-6 md:py-3 px-4 py-2 rounded-md hover:scale-105 transition-all duration-300"
             }
           >
             Become Organizer

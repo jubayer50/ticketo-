@@ -35,7 +35,7 @@ const Navbar = () => {
   const user = session?.user;
 
   return (
-    <nav className="w-full border-b border-purple-300 bg-purple-100 backdrop-blur-lg">
+    <nav className="w-full border-b border-[#301CA0] bg-[#f0e5ff] backdrop-blur-lg">
       <header className="flex items-center justify-between px-3 py-3 max-w-7xl mx-auto">
         <div className="flex items-center gap-4">
           <button
@@ -92,7 +92,7 @@ const Navbar = () => {
                 size="sm"
                 onClick={async () => await authClient.signOut()}
                 className={
-                  "rounded-md bg-linear-to-r from-purple-600 to-pink-500"
+                  "rounded-md bg-linear-to-r from-[#7132CA] to-[#301CA0]"
                 }
               >
                 Logout
@@ -104,7 +104,7 @@ const Navbar = () => {
                 <Button
                   size="sm"
                   className={
-                    "rounded-md bg-linear-to-r from-purple-600 to-pink-500"
+                    "rounded-md bg-linear-to-r from-[#7132CA] to-[#301CA0]"
                   }
                 >
                   Sign In
@@ -115,7 +115,7 @@ const Navbar = () => {
                 <Button
                   size="sm"
                   className={
-                    "rounded-md bg-linear-to-r from-purple-600 to-pink-500"
+                    "rounded-md bg-linear-to-r from-[#7132CA] to-[#301CA0]"
                   }
                 >
                   Sign Up

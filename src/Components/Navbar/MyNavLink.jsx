@@ -6,7 +6,7 @@ const MyNavLink = ({ href, pathName, children, className }) => {
       <li>
         <Link
           href={href}
-          className={`${pathName === href ? "text-purple-500 font-bold" : ""} ${className}`}
+          className={`${pathName === href ? "text-[#7132CA] font-bold" : ""} font-medium ${className}`}
         >
           {children}
         </Link>
