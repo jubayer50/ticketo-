@@ -33,7 +33,7 @@ const Banner = () => {
 
           <Button
             className={
-              "border border-purple-600 md:px-6 md:py-3 px-4 py-2 rounded-md hover:scale-105 transition-all duration-300"
+              "bg-transparent border border-purple-600 text-purple-600 md:px-6 md:py-3 px-4 py-2 rounded-md hover:scale-105 transition-all duration-300"
             }
           >
             Become Organizer
