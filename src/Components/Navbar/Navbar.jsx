@@ -80,7 +80,7 @@ const Navbar = () => {
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full">
                 <Image
-                  src={user?.image}
+                  src={user?.image || "https://i.ibb.co.com/MxfRjbYY/user.png"}
                   alt="user"
                   width={40}
                   height={40}
@@ -88,21 +88,38 @@ const Navbar = () => {
                 ></Image>
               </div>
 
-              <p>Hi, </p>
-
               <Button
                 size="sm"
                 onClick={async () => await authClient.signOut()}
-                variant="ghost"
-                className={"rounded-lg"}
+                className={
+                  "rounded-md bg-linear-to-r from-purple-600 to-pink-500"
+                }
               >
                 Logout
               </Button>
             </div>
           ) : (
             <div className="flex items-center gap-3">
-              <Link href="/signin" className="text-purple-600">
-                log In
+              <Link href="/signin">
+                <Button
+                  size="sm"
+                  className={
+                    "rounded-md bg-linear-to-r from-purple-600 to-pink-500"
+                  }
+                >
+                  Sign In
+                </Button>
+              </Link>
+
+              <Link href="/signup">
+                <Button
+                  size="sm"
+                  className={
+                    "rounded-md bg-linear-to-r from-purple-600 to-pink-500"
+                  }
+                >
+                  Sign Up
+                </Button>
               </Link>
             </div>
           )}

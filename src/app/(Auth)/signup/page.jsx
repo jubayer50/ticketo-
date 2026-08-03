@@ -1,6 +1,7 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
+import { uploadImage } from "@/lib/uploadImage";
 import { ArrowUpFromLine, EyeClosed } from "@gravity-ui/icons";
 import { toast } from "@heroui/react";
 import Image from "next/image";
@@ -11,7 +12,7 @@ import { useForm } from "react-hook-form";
 
 const SignUpPage = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [imageUrl, setImageUrl] = useState();
+  const [previewImageUrl, setPreviewImageUrl] = useState("");
 
   const router = useRouter();
 
@@ -22,46 +23,59 @@ const SignUpPage = () => {
     formState: { errors },
   } = useForm();
 
-  const handleUploadImage = async (e) => {
-    const image = e.target.files[0];
+  // const handleUploadImage = async (e) => {
+  //   const image = e.target.files[0];
 
-    // console.log(image, "from image upload");
-    if (!image) return;
+  //   if (!image) return;
 
-    const formData = new FormData();
-    formData.append("image", image);
+  //   const formData = new FormData();
+  //   formData.append("image", image);
 
-    const res = await fetch(
-      `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMAGEBB_API}`,
-      {
-        method: "POST",
-        body: formData,
-      },
-    );
+  //   const res = await fetch(
+  //     `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMAGEBB_API}`,
+  //     {
+  //       method: "POST",
+  //       body: formData,
+  //     },
+  //   );
 
-    const data = await res.json();
+  //   const data = await res.json();
 
-    const hostUrl = data?.data?.url;
+  //   const hostUrl = data?.data?.url;
 
-    setImageUrl(hostUrl);
+  //   setImageUrl(hostUrl);
+  // };
+
+  // image preview function
+  const imagePreview = (e) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    const previewUrl = URL.createObjectURL(file);
+
+    setPreviewImageUrl(previewUrl);
   };
 
   const onSubmit = async (data) => {
+    const imageUrl = await uploadImage(data.image?.[0]);
+
+    const updateData = {
+      ...data,
+      image: imageUrl,
+    };
+
     // auth better
     const { data: authData, error } = await authClient.signUp.email({
-      email: data.email,
-      password: data.password,
-      name: data.name,
-      image: imageUrl,
-      role: data.role,
+      ...updateData,
     });
+
+    console.log(authData);
 
     if (authData) {
       toast.success("Signup successful!");
       router.push("/");
     }
-
-    console.log(data.image);
 
     reset();
   };
@@ -118,26 +132,15 @@ const SignUpPage = () => {
               )}
             </div>
 
-            {/* Image URL */}
-            {/* <div>
-              <label className="block mb-2 font-medium">Image URL</label>
-              <input
-                type="text"
-                placeholder="Enter your Image URL"
-                {...register("Image")}
-                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-purple-500"
-              />
-            </div> */}
-
             {/* image upload */}
             <div className="flex items-center gap-4">
               <label
                 htmlFor="profile"
                 className="w-13 h-13 border rounded-md flex items-center justify-center"
               >
-                {imageUrl ? (
+                {previewImageUrl ? (
                   <Image
-                    src={imageUrl}
+                    src={previewImageUrl}
                     alt="Profile Image"
                     width={50}
                     height={50}
@@ -149,7 +152,7 @@ const SignUpPage = () => {
 
                 <input
                   type="file"
-                  onChange={handleUploadImage}
+                  {...register("image", { onChange: imagePreview })}
                   id="profile"
                   accept="image/*"
                   className="hidden"
