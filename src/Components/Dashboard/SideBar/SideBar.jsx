@@ -20,8 +20,8 @@ import { usePathname } from "next/navigation";
 import React from "react";
 
 const SideBar = () => {
-  const user = getUserClient();
   const pathName = usePathname();
+  const user = getUserClient();
 
   const attendeeNavContents = [
     {
@@ -88,7 +88,7 @@ const SideBar = () => {
         <Link
           href={nav.href}
           key={nav.label}
-          className={`flex items-center gap-4 hover:bg-gray-200 px-3 py-1.5 font-medium ${pathName == nav.href ? "text-[#301CA0] font-bold" : ""}`}
+          className={`flex items-center gap-4 hover:bg-gray-200 px-3 py-1.5 font-medium ${pathName == nav.href ? "text-[#301CA0] font-bold bg-[#301CA020] border-r-2 border-[#301CA0]" : ""}`}
         >
           <nav.icon className="size-5"></nav.icon>
           {nav.label}
@@ -104,7 +104,7 @@ const SideBar = () => {
           <Logo></Logo>
         </div>
 
-        <div className="space-y-3 mt-6 px-6">{navContent}</div>
+        <div className="space-y-2 mt-6 px-6">{navContent}</div>
       </aside>
 
       <Drawer>
