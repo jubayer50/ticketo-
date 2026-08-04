@@ -35,11 +35,11 @@ const SignInPage = () => {
 
   return (
     <div>
-      <div className="min-h-screen flex items-center justify-center bg-linear-to-b py-16 from-purple-100/40 to-pink-100/40 px-4">
+      <div className="min-h-screen flex items-center justify-center bg-linear-to-r from-[#faf7ff] to-[#f6f5fc] px-4">
         <div className="w-full max-w-md bg-white rounded-2xl shadow-sm p-4 md:p-8">
           <h2 className="text-3xl font-bold text-center mb-2">
             Sign In to{" "}
-            <span className="bg-linear-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-[#7132CA] to-[#301CA0] bg-clip-text text-transparent">
               Ticketo
             </span>
           </h2>
@@ -58,7 +58,7 @@ const SignInPage = () => {
                 {...register("email", {
                   required: "Email is required",
                 })}
-                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-purple-500"
+                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-[#7132CA]"
               />
               {errors.email && (
                 <p className="text-red-500 text-sm mt-1">
@@ -88,7 +88,7 @@ const SignInPage = () => {
                         "Password must contain one uppercase and one lowercase letter.",
                     },
                   })}
-                  className="w-full border rounded-lg px-4 py-3 outline-none focus:border-purple-500"
+                  className="w-full border rounded-lg px-4 py-3 outline-none focus:border-[#7132CA]"
                 />
                 {errors.password && (
                   <p className="text-red-500 text-sm mt-1">
@@ -124,7 +124,7 @@ const SignInPage = () => {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-lg text-white font-semibold bg-linear-to-r from-purple-600 to-pink-500"
+              className="w-full py-3 rounded-lg text-white font-semibold bg-linear-to-r from-[#7132CA] to-[#301CA0]"
             >
               Sign In
             </button>
@@ -133,7 +133,7 @@ const SignInPage = () => {
           <div className="mt-5">
             <p className="text-center">
               If you do not have Account |{" "}
-              <Link href={"/signup"} className="font-bold text-purple-600">
+              <Link href={"/signup"} className="font-bold text-[#7132CA]">
                 Sign Up
               </Link>
             </p>

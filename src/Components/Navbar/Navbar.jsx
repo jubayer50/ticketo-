@@ -8,11 +8,16 @@ import { useState } from "react";
 import MyNavLink from "./MyNavLink";
 import Logo from "@/Components/Logo/Logo";
 import { authClient } from "@/lib/auth-client";
+import { getUserClient } from "@/lib/core/session";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const pathName = usePathname();
+
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
+  console.log(user);
 
   const navLinks = (
     <>
@@ -24,15 +29,11 @@ const Navbar = () => {
         Brows Events
       </MyNavLink>
 
-      <MyNavLink href={"/dashboard"} pathName={pathName}>
+      <MyNavLink href={`/dashboard/${user?.user_role}`} pathName={pathName}>
         Dashboard
       </MyNavLink>
     </>
   );
-
-  const { data: session } = authClient.useSession();
-
-  const user = session?.user;
 
   return (
     <nav className="w-full border-b border-[#301CA0] bg-[#f0e5ff] backdrop-blur-lg">

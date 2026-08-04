@@ -1,11 +1,12 @@
+import SideBar from "@/Components/Dashboard/SideBar/SideBar";
 import React from "react";
 
 const DashboardLayout = ({ children }) => {
   return (
-    <div className="flex gap-5">
-      <div className="w-64">sidebar</div>
+    <div className="flex flex-col md:flex-row gap-5">
+      <SideBar></SideBar>
 
-      <div>{children}</div>
+      <div className="flex-1 px-3 mt-4">{children}</div>
     </div>
   );
 };

@@ -59,11 +59,11 @@ const SignUpPage = () => {
 
   return (
     <div>
-      <div className="min-h-screen flex items-center justify-center bg-linear-to-b py-16 from-purple-100/40 to-pink-100/40 px-4">
+      <div className="min-h-screen flex items-center justify-center bg-linear-to-r from-[#faf7ff] to-[#f6f5fc] px-4">
         <div className="w-full max-w-md bg-white rounded-2xl shadow-sm p-4 md:p-8">
           <h2 className="text-3xl font-bold text-center mb-2">
-            Sign In up{" "}
-            <span className="bg-linear-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+            Sign up{" "}
+            <span className="bg-linear-to-r from-[#7132CA] to-[#301CA0] bg-clip-text text-transparent">
               Ticketo
             </span>
           </h2>
@@ -100,7 +100,7 @@ const SignUpPage = () => {
                 {...register("email", {
                   required: "Email is required",
                 })}
-                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-purple-500"
+                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-[#7132CA]"
               />
               {errors.email && (
                 <p className="text-red-500 text-sm mt-1">
@@ -113,7 +113,7 @@ const SignUpPage = () => {
             <div className="flex items-center gap-4">
               <label
                 htmlFor="profile"
-                className="w-13 h-13 border rounded-md flex items-center justify-center"
+                className="w-13 h-13 border rounded-full flex items-center justify-center"
               >
                 {previewImageUrl ? (
                   <Image
@@ -121,10 +121,10 @@ const SignUpPage = () => {
                     alt="Profile Image"
                     width={50}
                     height={50}
-                    className="w-full h-full rounded-md object-cover"
+                    className="w-full h-full rounded-full object-cover"
                   ></Image>
                 ) : (
-                  <ArrowUpFromLine className="w-6 h-6"></ArrowUpFromLine>
+                  <ArrowUpFromLine className="w-4 h-4"></ArrowUpFromLine>
                 )}
 
                 <input
@@ -138,7 +138,7 @@ const SignUpPage = () => {
 
               <div>
                 <p>Upload Profile Picture</p>
-                <p className="text-sm text-gray-400/90">JPEG,PNG up to 2MB</p>
+                <p className="text-sm text-gray-400/90">JPEG,PNG UP</p>
               </div>
             </div>
 
@@ -198,7 +198,7 @@ const SignUpPage = () => {
                         "Password must contain one uppercase and one lowercase letter.",
                     },
                   })}
-                  className="w-full border rounded-lg px-4 py-3 outline-none focus:border-purple-500"
+                  className="w-full border rounded-lg px-4 py-3 outline-none focus:border-[#7132CA]"
                 />
                 {errors.password && (
                   <p className="text-red-500 text-sm mt-1">
@@ -223,7 +223,7 @@ const SignUpPage = () => {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-lg text-white font-semibold bg-linear-to-r from-purple-600 to-pink-500"
+              className="w-full py-3 rounded-lg text-white font-semibold bg-linear-to-r from-[#7132CA] to-[#301CA0]"
             >
               Sign In
             </button>
@@ -232,7 +232,7 @@ const SignUpPage = () => {
           <div className="mt-5">
             <p className="text-center">
               If you have already Account |{" "}
-              <Link href={"/signin"} className="font-bold text-purple-600">
+              <Link href={"/signin"} className="font-bold text-[#7132CA]">
                 Sign In
               </Link>
             </p>
