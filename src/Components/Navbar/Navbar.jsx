@@ -8,7 +8,6 @@ import { useState } from "react";
 import MyNavLink from "./MyNavLink";
 import Logo from "@/Components/Logo/Logo";
 import { authClient } from "@/lib/auth-client";
-import { getUserClient } from "@/lib/core/session";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -17,7 +16,6 @@ const Navbar = () => {
 
   const { data: session } = authClient.useSession();
   const user = session?.user;
-  console.log(user);
 
   const navLinks = (
     <>

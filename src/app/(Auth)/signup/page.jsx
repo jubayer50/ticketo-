@@ -47,8 +47,6 @@ const SignUpPage = () => {
       ...updateData,
     });
 
-    console.log(authData);
-
     if (authData) {
       toast.success("Signup successful!");
       router.push("/");
@@ -144,14 +142,13 @@ const SignUpPage = () => {
 
             <div>
               <label className="block mb-2 font-medium">Select Role</label>
-
               <div className="flex gap-6">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="radio"
                     defaultChecked
                     value="attendee"
-                    {...register("role", {
+                    {...register("user_role", {
                       required: "Role is required",
                     })}
                   />
@@ -162,7 +159,7 @@ const SignUpPage = () => {
                   <input
                     type="radio"
                     value="organizer"
-                    {...register("role", {
+                    {...register("user_role", {
                       required: "Role is required",
                     })}
                   />
@@ -170,9 +167,9 @@ const SignUpPage = () => {
                 </label>
               </div>
 
-              {errors.role && (
+              {errors.user_role && (
                 <p className="text-red-500 text-sm mt-1">
-                  {errors.role.message}
+                  {errors.user_role.message}
                 </p>
               )}
             </div>

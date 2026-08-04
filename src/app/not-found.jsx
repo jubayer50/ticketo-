@@ -28,19 +28,13 @@ const NotFound = () => {
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
-          <Button
-            as={Link}
-            href="/"
-            className="md:px-8 md:py-3 px-6 py-2.5 rounded-md text-white font-semibold bg-linear-to-r from-[#7132CA] to-[#301CA0] hover:scale-105 transition-all duration-300 shadow-md"
-          >
-            Back to Home
-          </Button>
+          <Link href={"/"}>
+            <Button className="md:px-8 md:py-3 px-6 py-2.5 rounded-md text-white font-semibold bg-linear-to-r from-[#7132CA] to-[#301CA0] hover:scale-105 transition-all duration-300 shadow-md">
+              Back to Home
+            </Button>
+          </Link>
 
-          <Button
-            as={Link}
-            href="/events"
-            className="bg-transparent backdrop-blur-sm border border-[#301CA0] text-[#7132CA] md:px-8 md:py-3 px-6 py-2.5 rounded-md hover:scale-105 hover:bg-white transition-all duration-300"
-          >
+          <Button className="bg-transparent backdrop-blur-sm border border-[#301CA0] text-[#7132CA] md:px-8 md:py-3 px-6 py-2.5 rounded-md hover:scale-105 hover:bg-white transition-all duration-300">
             Explore Events
           </Button>
         </div>

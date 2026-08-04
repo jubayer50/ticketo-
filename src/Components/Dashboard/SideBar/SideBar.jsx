@@ -4,7 +4,6 @@ import Logo from "@/Components/Logo/Logo";
 import { getUserClient } from "@/lib/core/session";
 import {
   Bars,
-  Bookmark,
   Briefcase,
   ChartLine,
   ClockArrowRotateLeft,
@@ -61,10 +60,14 @@ const SideBar = () => {
       icon: Persons,
       label: "User management",
     },
-    { href: "/dashboard/admin/event-manage", icon: "", label: "Event Manage" },
+    {
+      href: "/dashboard/admin/event-manage",
+      icon: Briefcase,
+      label: "Event Manage",
+    },
     {
       href: "/dashboard/admin/transaction-history",
-      icon: Briefcase,
+      icon: FileDollar,
       label: "Transaction history",
     },
     {
